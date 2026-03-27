@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jayvex Web Studio | Premium Web Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --bg-accent: #0a192f;
+            --neon-blue: #00d2ff;
+            --deep-blue: #0045ff;
+            --text-white: #ffffff;
+            --text-gray: #a8b2d1;
+            --glass: rgba(255, 255, 255, 0.05);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Global Components --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .heading-main {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .heading-main span {
+            color: var(--neon-blue);
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--deep-blue), var(--neon-blue));
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 210, 255, 0.5);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+            background: transparent;
+            margin-left: 15px;
+        }
+
+        .btn-outline:hover {
+            background: var(--neon-blue);
+            color: var(--bg-dark);
+        }
+
+        /* --- Header & Nav --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: 0.5s;
+        }
+
+        header.sticky {
+            background: rgba(5, 5, 5, 0.95);
+            padding: 10px 0;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 40px; /* Fallback if logo.png exists */
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            color: var(--text-white);
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links li a:hover {
+            color: var(--neon-blue);
+        }
+
+        /* --- Hero Section --- */
+        #home {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto 30px;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        /* --- About Section --- */
+        #about {
+            background: var(--bg-accent);
+        }
+
+        .about-box {
+            background: var(--glass);
+            padding: 50px;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+            color: var(--text-gray);
+            font-size: 1.05rem;
+        }
+
+        /* --- Services Section --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--glass);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-blue);
+            background: rgba(0, 210, 255, 0.05);
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: var(--neon-blue);
+            margin-bottom: 20px;
+        }
+
+        /* --- Portfolio Section --- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            height: 250px;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 69, 255, 0.8);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: 0.5s;
+        }
+
+        .portfolio-item:hover img { transform: scale(1.1); }
+        .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+
+        /* --- Pricing Section --- */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .pricing-card {
+            background: var(--glass);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .pricing-card.popular {
+            border: 2px solid var(--neon-blue);
+            transform: scale(1.05);
+            background: rgba(0, 69, 255, 0.1);
+        }
+
+        .badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--neon-blue);
+            color: var(--bg-dark);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 20px 0;
+            color: var(--neon-blue);
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            margin-bottom: 30px;
+            color: var(--text-gray);
+        }
+
+        .pricing-card ul li { margin: 10px 0; }
+
+        /* --- Testimonials --- */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .testi-card {
+            background: var(--glass);
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .stars { color: #ffcc00; margin-bottom: 10px; }
+
+        /* --- Contact Section --- */
+        .contact-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+
+        .contact-info, .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--neon-blue);
+            margin-right: 20px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .whatsapp-btn {
+            background: #25d366;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 50px 0;
+            border-top: 1px solid var(--glass);
+            text-align: center;
+        }
+
+        .social-links a {
+            color: var(--text-white);
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover { color: var(--neon-blue); }
+
+        /* --- Animations --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.8s all ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Mobile Responsive --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .pricing-card.popular { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <h2 style="color: var(--neon-blue); font-weight: 700;">JAYVEX</h2>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#testimonials">Reviews</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home">
+        <div class="container hero-content">
+            <h1>I Build Websites That <br><span>Grow Your Business</span></h1>
+            <p>Elevate your digital presence with premium, high-converting websites tailored for elite brands and ambitious entrepreneurs.</p>
+            <div>
+                <a href="#contact" class="btn btn-primary">Hire Me</a>
+                <a href="#portfolio" class="btn btn-outline">View Portfolio</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section-padding">
+        <div class="container">
+            <h2 class="heading-main">Meet <span>The Expert</span></h2>
+            <div class="about-box reveal">
+                <div class="about-content">
+                    <p>I am <strong>Jay Kumawat</strong>, the creative engine behind Jayvex Web Studio. With a deep-rooted passion for digital architecture and futuristic design, I specialize in crafting web experiences that are not just visually stunning but strategically engineered to convert visitors into loyal customers.</p>
+                    
+                    <p>My philosophy is simple: A website should be your hardest-working employee. In today’s fast-paced digital economy, "good enough" is no longer an option. Your brand deserves a premium aesthetic that commands attention the moment a user lands on your page. I combine high-end UI/UX principles with clean, efficient code to ensure your site is as fast as it is beautiful.</p>
+                    
+                    <p>Over the years, I have honed my skills in modern frameworks and responsive design, ensuring that every pixel serves a purpose. Whether you are a startup looking to make your first mark or an established business seeking a complete digital overhaul, I bring a business-first mindset to every line of code I write.</p>
+                    
+                    <p>I don't just build sites; I build digital assets. This means focusing on SEO optimization from the ground up, lightning-fast load times, and intuitive navigation that guides your users exactly where you want them to go. My expertise spans from minimalist portfolios to complex e-commerce ecosystems.</p>
+                    
+                    <p>Working with Jayvex Web Studio means entering a partnership where your goals become mine. I am obsessed with quality and refuse to settle for anything less than perfection. Let's transform your vision into a digital reality that sets you apart from the competition and scales your business to new heights.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section-padding">
+        <div class="container">
+            <h2 class="heading-main">Premium <span>Services</span></h2>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <i class="fas fa-briefcase"></i>
+                    <h3>Business Website</h3>
+                    <p>Professional corporate sites designed to establish authority and trust for your brand.</p>
+                </div>
+                <div class="service-card reveal">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>E-commerce Website</h3>
+                    <p>Scalable online stores with seamless payment integration and optimized user journeys.</p>
+                </div>
+                <div class="service-card reveal">
+                    <i class="fas fa-user-tie"></i>
+                    <h3>Portfolio Website</h3>
+                    <p>Stunning personal galleries that showcase your work and attract high-ticket clients.</p>
+                </div>
+                <div class="service-card reveal">
+                    <i class="fas fa-rocket"></i>
+                    <h3>Landing Page</h3>
+                    <p>High-converting single-page designs optimized specifically for marketing campaigns.</p>
+                </div>
+                <div class="service-card reveal">
+                    <i class="fas fa-search"></i>
+                    <h3>SEO Optimization</h3>
+                    <p>On-page technical SEO to ensure your website ranks high on search engine results.</p>
+                </div>
+                <div class="service-card reveal">
+                    <i class="fas fa-magic"></i>
+                    <h3>Website Redesign</h3>
+                    <p>Modernizing your outdated site with a premium UI/UX and improved performance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="section-padding">
+        <div class="container">
+            <h2 class="heading-main">Recent <span>Works</span></h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item reveal">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=500" alt="Work 1">
+                    <div class="portfolio-overlay">
+                        <h3>Fintech App</h3>
+                        <p>Modern Dashboard Design</p>
+                    </div>
+                </div>
+                <div class="portfolio-item reveal">
+                    <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=500" alt="Work 2">
+                    <div class="portfolio-overlay">
+                        <h3>Creative Agency</h3>
+                        <p>Futuristic Web Experience</p>
+                    </div>
+                </div>
+                <div class="portfolio-item reveal">
+                    <img src="https://images.unsplash.com/photo-1551288049-bbda48336ad0?auto=format&fit=crop&w=500" alt="Work 3">
+                    <div class="portfolio-overlay">
+                        <h3>E-com Fashion</h3>
+                        <p>Luxury Storefront</p>
+                    </div>
+                </div>
+                <div class="portfolio-item reveal">
+                    <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=500" alt="Work 4">
+                    <div class="portfolio-overlay">
+                        <h3>Real Estate</h3>
+                        <p>Premium Listing Portal</p>
+                    </div>
+                </div>
+                <div class="portfolio-item reveal">
+                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=500" alt="Work 5">
+                    <div class="portfolio-overlay">
+                        <h3>Saas Platform</h3>
+                        <p>Software Landing Page</p>
+                    </div>
+                </div>
+                <div class="portfolio-item reveal">
+                    <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=500" alt="Work 6">
+                    <div class="portfolio-overlay">
+                        <h3>Tech Blog</h3>
+                        <p>Minimalist Reading Site</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="section-padding">
+        <div class="container">
+            <h2 class="heading-main">Invest in <span>Growth</span></h2>
+            <div class="pricing-grid">
+                <div class="pricing-card reveal">
+                    <h3>Basic</h3>
+                    <div class="price">₹5,000</div>
+                    <ul>
+                        <li>1 Page Website</li>
+                        <li>Mobile Responsive</li>
+                        <li>Basic SEO</li>
+                        <li>Standard Support</li>
+                        <li>Delivery: 2-3 Days</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline">Get Started</a>
+                </div>
+                <div class="pricing-card popular reveal">
+                    <div class="badge">Most Popular</div>
+                    <h3>Professional</h3>
+                    <div class="price">₹15,999</div>
+                    <ul>
+                        <li>Full Business Website</li>
+                        <li>Premium UI/UX</li>
+                        <li>Advanced Animations</li>
+                        <li>Full Performance Optimization</li>
+                        <li>Priority 24/7 Support</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">Choose Plan</a>
+                </div>
+                <div class="pricing-card reveal">
+                    <h3>Advance</h3>
+                    <div class="price">₹9,999</div>
+                    <ul>
+                        <li>3–5 Pages Website</li>
+                        <li>Premium Design</li>
+                        <li>SEO Friendly</li>
+                        <li>Fast Performance</li>
+                        <li>Standard Support</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="section-padding" style="background: var(--bg-accent);">
+        <div class="container">
+            <h2 class="heading-main">Client <span>Success</span></h2>
+            <div class="testimonial-grid">
+                <div class="testi-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p>"Jay transformed our outdated site into a modern masterpiece. Sales increased by 40% in the first month!"</p>
+                    <h4 style="margin-top: 15px;">— Aarav Sharma</h4>
+                </div>
+                <div class="testi-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p>"The level of detail and the premium feel Jayvex provides is unmatched. Highly recommended!"</p>
+                    <h4 style="margin-top: 15px;">— Sarah Jenkins</h4>
+                </div>
+                <div class="testi-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p>"Speed, aesthetics, and professionalism. Jay Kumawat delivered exactly what we needed for our launch."</p>
+                    <h4 style="margin-top: 15px;">— Rahul Verma</h4>
+                </div>
+                <div class="testi-card reveal">
+                    <div class="stars">★★★★★</div>
+                    <p>"Incredible UI/UX work. Our customers love the new navigation. Jay is a true visionary."</p>
+                    <h4 style="margin-top: 15px;">— Michael K.</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <h2 class="heading-main">Start Your <span>Project</span></h2>
+            <div class="contact-flex">
+                <div class="contact-info reveal">
+                    <h3>Get In Touch</h3>
+                    <p style="color: var(--text-gray); margin-bottom: 30px;">Ready to elevate your brand? Send me a message or connect via social media.</p>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+91 9179235435</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>jayvex7@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-instagram"></i>
+                        <span>@btw__jayyy_</span>
+                    </div>
+                    <a href="https://wa.me/919179235435" class="whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                    </a>
+                </div>
+                <div class="contact-form reveal">
+                    <form>
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <textarea rows="5" placeholder="Tell me about your project..." required></textarea>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h2 style="color: var(--neon-blue); margin-bottom: 20px;">JAYVEX</h2>
+            <div class="social-links" style="margin-bottom: 20px;">
+                <a href="https://instagram.com/btw__jayyy_"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+            <p>&copy; 2026 Jayvex Web Studio | Designed by Jay Kumawat</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sticky Header & Scroll Effects
+        window.addEventListener("scroll", function() {
+            var header = document.querySelector("header");
+            header.classList.toggle("sticky", window.scrollY > 50);
+        });
+
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+
+        // Form Submit Mockup
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you! Jay will contact you shortly.');
+            this.reset();
+        });
+
+        // Initial reveal check
+        reveal();
+    </script>
+</body>
+</html>
